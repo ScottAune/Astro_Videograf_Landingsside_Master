@@ -1,0 +1,435 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+}
+
+const {
+  title = "Videograf Trondheim - Scott Aune Film og Foto i Trøndelag",
+  description = "Videograf i Trondheim med bred erfaring innen reklamefilm, event, portrett, bryllup og innhold for sosiale medier. Kreative film- og fototjenester for bedrifter og privatpersoner.",
+  image = "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/984b0b1a-3d57-4bdc-82b5-db6510311f23/SAFF_Bak_Scenen_004_Ingrid_V%C3%A5rvik.jpg?format=1500w",
+  canonical = "https://www.scottaunefilmfoto.com/videograf",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="no_NO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Hopp til innhold</a>
+
+    <header class="site-header">
+      <a class="site-logo" href="https://www.scottaunefilmfoto.com/" aria-label="Scott Aune Film og Foto - hjem">
+        Scott Aune Film og Foto
+      </a>
+
+      <nav class="desktop-nav" aria-label="Hovedmeny">
+        <a href="https://www.scottaunefilmfoto.com/">Hjem</a>
+        <a href="https://www.scottaunefilmfoto.com/about">Om</a>
+
+        <div class="nav-dropdown">
+          <button type="button">
+            Arbeid
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <div class="dropdown-menu">
+            <a href="https://www.scottaunefilmfoto.com/oppdrag">Oppdrag</a>
+            <a href="https://www.scottaunefilmfoto.com/portfolio">Portefølje</a>
+          </div>
+        </div>
+
+        <a href="https://www.scottaunefilmfoto.com/tjenester">Tjenester</a>
+        <a href="https://www.scottaunefilmfoto.com/priser">Priser</a>
+      </nav>
+
+      <a class="header-button" href="https://www.scottaunefilmfoto.com/contact">
+        Ta kontakt
+      </a>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a class="footer-logo" href="https://www.scottaunefilmfoto.com/">
+            Scott Aune Film og Foto
+          </a>
+          <p>Videograf og fotograf i Trondheim og Trøndelag.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://www.scottaunefilmfoto.com/portfolio">Portefølje</a>
+          <a href="https://www.scottaunefilmfoto.com/priser">Priser</a>
+          <a href="https://www.scottaunefilmfoto.com/contact">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --white: #ffffff;
+    --cream: #e0e0db;
+    --blue: #253551;
+    --black: #000000;
+    --dark: #2a2829;
+
+    --font-heading: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --page-width: 1180px;
+    --section-padding: clamp(4.5rem, 8vw, 8rem);
+    --side-padding: clamp(1.1rem, 5vw, 4rem);
+
+    --radius-xl: 32px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+
+    --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--black);
+    background: var(--white);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p,
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 8vw, 7.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 4.7rem);
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 999;
+    padding: 0.7rem 1rem;
+    background: var(--white);
+    color: var(--black);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: 124px;
+    padding: 0 clamp(2rem, 4vw, 4.8rem);
+    background: #000000;
+    color: #ffffff;
+    border-bottom: 4px solid #e0e0db;
+  }
+
+  .site-logo {
+    justify-self: start;
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.1vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+    color: #ffffff;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.7rem, 2.7vw, 3rem);
+    font-size: clamp(1rem, 1.15vw, 1.18rem);
+    font-weight: 500;
+  }
+
+  .desktop-nav a,
+  .nav-dropdown button {
+    font: inherit;
+    color: #ffffff;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .desktop-nav a:hover,
+  .nav-dropdown button:hover {
+    opacity: 0.65;
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown::after {
+    content: "";
+    position: absolute;
+    left: -1.2rem;
+    right: -1.2rem;
+    top: 100%;
+    height: 1.4rem;
+  }
+
+  .nav-dropdown button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    left: 50%;
+    min-width: 180px;
+    padding: 0.7rem;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(8px);
+    transition: all 0.2s ease;
+  }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 0.8rem 0.95rem;
+    border-radius: 10px;
+    color: #000000;
+  }
+
+  .dropdown-menu a:hover {
+    background: #e0e0db;
+    opacity: 1;
+  }
+
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .header-button {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    padding: 0 1.65rem;
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #000000;
+    font-size: clamp(1rem, 1.15vw, 1.16rem);
+    font-weight: 500;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .header-button:hover {
+    background: transparent;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .site-footer {
+    padding: 3rem var(--side-padding);
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .footer-inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+
+  .site-footer p {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .footer-links a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 940px) {
+    .site-header {
+      grid-template-columns: 1fr auto;
+      min-height: 92px;
+      padding: 0 1.2rem;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .site-logo {
+      font-size: clamp(1.15rem, 5vw, 1.55rem);
+    }
+
+    .header-button {
+      min-height: 52px;
+      padding: 0 1rem;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-header {
+      gap: 1rem;
+    }
+
+    .site-logo {
+      font-size: 1.12rem;
+    }
+
+    .header-button {
+      min-height: 48px;
+      padding: 0 0.85rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

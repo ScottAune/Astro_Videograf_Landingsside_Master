@@ -1,17 +1,976 @@
 ---
+import Layout from "../layouts/Layout.astro";
 
+const title = "Videograf Trondheim - Scott Aune Film og Foto i Trøndelag";
+
+const description =
+  "Videograf i Trondheim med bred erfaring innen reklamefilm, event, portrett, bryllup og innhold for sosiale medier. Kreative film- og fototjenester for bedrifter og privatpersoner.";
+
+const showreelId = "UXLpViIdSGY";
+
+const heroImage =
+  "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/984b0b1a-3d57-4bdc-82b5-db6510311f23/SAFF_Bak_Scenen_004_Ingrid_V%C3%A5rvik.jpg?format=1500w";
+
+const reviews = [
+  {
+    name: "Fredrik Stensønes",
+    company: "Coperando",
+    text: "Scott fikk i oppdrag å lage en promovideo for bedriften min. Prosessen var fin og ryddig, svært god oppfølging hele veien og han tilpasser seg ønskene man har. Terningkast 6!",
+  },
+  {
+    name: "Franziska Kristiansen",
+    company: "Norilco",
+    text: "Vi samarbeidet med Scott i forbindelse med et prosjekt for NORILCO. Prosessen var ryddig, med tydelig og effektiv kommunikasjon, høy kvalitet i produksjonen og et sluttresultat vi var svært fornøyde med. Scott kan absolutt anbefales videre.",
+  },
+  {
+    name: "Pix Videos Production Company",
+    company: "Produksjonspartner",
+    text: "Working with Scott was excellent, he is professional, communicative, and detail oriented. All while delivering high-quality footage that perfectly met our needs. We highly recommend him!",
+  },
+];
+
+const services = [
+  "Reklamefilm",
+  "Eventvideo",
+  "Bedriftsfilm",
+  "Portrettfilm",
+  "Musikkvideo",
+  "Droneopptak",
+  "Produktvideo",
+  "Innhold til sosiale medier",
+];
+
+const process = [
+  {
+    number: "01",
+    title: "Kartlegging",
+    text: "Vi finner ut hva videoen skal gjøre: skape tillit, forklare, selge, dokumentere eller gjøre deg mer synlig.",
+  },
+  {
+    number: "02",
+    title: "Plan",
+    text: "Du får en enkel og ryddig plan for opptak, uttrykk, format, tidsbruk og levering.",
+  },
+  {
+    number: "03",
+    title: "Produksjon",
+    text: "Jeg filmer effektivt med fokus på lys, lyd, komposisjon, mennesker og ekte øyeblikk.",
+  },
+  {
+    number: "04",
+    title: "Levering",
+    text: "Du får ferdige videofiler klare til nettside, annonser, sosiale medier, presentasjon eller intern bruk.",
+  },
+];
+
+const gallery = [
+  {
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/984b0b1a-3d57-4bdc-82b5-db6510311f23/SAFF_Bak_Scenen_004_Ingrid_V%C3%A5rvik.jpg?format=1500w",
+    alt: "Bak scenen fra videoproduksjon med Ingrid Vårvik",
+  },
+  {
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/ad6042dc-d54b-4bd9-bb21-de8581e5cf3e/SAFF_Bak_Scenen_005_Ulf_Risnes.jpg?format=750w",
+    alt: "Bak scenen fra videoproduksjon med Ulf Risnes",
+  },
+  {
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/ae919278-1f93-405b-9893-d217219ae554/Scott_Portrett_Optimalisert.jpg?format=2500w",
+    alt: "Portrett av Scott Aune",
+  },
+  {
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/8e3b814d-317a-4fe1-a944-0fd68f9f9d2c/SAFF_Bak_Scenen_011_Ingrid_V%C3%A5rvik_6x4.jpg?format=2500w",
+    alt: "Bak scenen fra filmproduksjon i Trondheim",
+  },
+];
+
+const logos = [
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/bd600451-6d0f-49ad-b354-6aa504201e02/PrimeTime.jpg?format=750w",
+    alt: "PrimeTime",
+  },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/1d9fc3d3-f47d-4a2c-8cb0-47f1f842fd61/Atelier+Ilsvika_Logo_Transparent.webp?format=750w",
+    alt: "Atelier Ilsvika",
+  },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/a81c21d5-8804-49a2-b374-72e26e4c5b71/PixVideos_Transparent_.webp?format=750w",
+    alt: "PixVideos",
+  },
+  { type: "text", text: "Trondheim Lyd" },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/b55b720a-eb89-4345-8506-2ccfc7dc7344/MM_Logo_Transparent.webp?format=750w",
+    alt: "MM",
+  },
+  { type: "text", text: "SINTEF" },
+  { type: "text", text: "Snackyard" },
+  { type: "text", text: "Styrk Reklame" },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/add2a2bf-1ab5-4efb-9d97-81676cff6078/Slaktehuset_Logo_Transparent.webp?format=750w",
+    alt: "Slaktehuset",
+  },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/c291ec92-66a7-4ad5-8ce2-0f66b5c57b0c/Sanipro_Logo_Transparent.webp?format=750w",
+    alt: "Sanipro",
+  },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/1a5f30a1-ef67-481b-adfd-81f3c44b70a3/Coperando_WEBP_001.webp?format=750w",
+    alt: "Coperando",
+  },
+  {
+    type: "image",
+    src: "https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/1772449814593-K0Z5852KXXQMCJQ5CSK4/Norilco_Logo.png?format=2500w",
+    alt: "Norilco",
+  },
+];
+
+const faqs = [
+  {
+    question: "Hva koster en videograf i Trondheim?",
+    answer:
+      "Prisen avhenger av opptakstid, redigering, antall leveranser og hvor omfattende produksjonen er. Du kan bruke priskalkulatoren min for å få et raskt estimat.",
+  },
+  {
+    question: "Jobber du med både bedrifter og privatpersoner?",
+    answer:
+      "Ja. Jeg lager blant annet reklamefilm, bedriftsfilm, eventvideo, musikkvideo, bryllupsvideo og innhold for sosiale medier.",
+  },
+  {
+    question: "Kan du levere video til annonser og sosiale medier?",
+    answer:
+      "Ja. Video kan leveres i formater til nettside, Instagram, Facebook, YouTube, LinkedIn og Google Ads.",
+  },
+  {
+    question: "Kan du filme med drone?",
+    answer:
+      "Ja, droneopptak kan legges til når vær, sted og regelverk tillater det.",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={title} description={description} image={heroImage}>
+  <section class="hero">
+    <div class="hero-background" aria-hidden="true">
+      <img src={heroImage} alt="" loading="eager" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow">Videograf i Trondheim og Trøndelag</p>
+
+        <h1>Film som får folk til å stoppe opp.</h1>
+
+        <p class="hero-lead">
+          Profesjonell videoproduksjon for bedrifter og privatpersoner som trenger
+          reklamefilm, eventvideo, innhold til sosiale medier eller en tydeligere visuell profil.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button primary" href="https://www.scottaunefilmfoto.com/contact">
+            Fortell om prosjektet
+          </a>
+
+          <a class="button secondary" href="https://www.scottaunefilmfoto.com/priser">
+            Test priskalkulatoren
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-proof" aria-label="Kundevurdering">
+        <span>Google Reviews</span>
+        <strong>5/5</strong>
+        <p>Ryddig prosess, høy kvalitet og god oppfølging.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="logo-section" aria-label="Kunder og samarbeidspartnere">
+    <p>Utvalgte kunder og samarbeidspartnere</p>
+
+    <div class="logo-marquee">
+      <div class="logo-track">
+        {[...logos, ...logos].map((logo) =>
+          logo.type === "image" ? (
+            <img src={logo.src} alt={logo.alt} loading="lazy" />
+          ) : (
+            <span>{logo.text}</span>
+          )
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section problem-section">
+    <div class="split-grid">
+      <div>
+        <p class="eyebrow dark">Problemet</p>
+        <h2>Folk rekker å velge bort bedriften din før du får forklart hvorfor du er best.</h2>
+      </div>
+
+      <div class="text-stack">
+        <p>
+          Mange bedrifter har gode tjenester, flinke folk og solide prosesser — men videoene,
+          bildene og innholdet på nettsiden forteller ikke den samme historien.
+        </p>
+
+        <p>
+          Da kan konkurrenten virke mer profesjonell, mer synlig og lettere å velge.
+          Ikke nødvendigvis fordi de er bedre, men fordi de ser tydeligere ut.
+        </p>
+
+        <a class="inline-link" href="https://www.scottaunefilmfoto.com/contact">
+          Få en uforpliktende vurdering av hva video kan gjøre for deg
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-section">
+    <div class="section-header centered light">
+      <p class="eyebrow">Hva jeg kan hjelpe med</p>
+      <h2>Skreddersydd videoproduksjon i Trondheim.</h2>
+      <p>
+        Fra raske SoMe-klipp til større filmproduksjoner. Målet er alltid det samme:
+        innhold som ser profesjonelt ut og er enkelt å bruke.
+      </p>
+    </div>
+
+    <div class="service-pills">
+      {services.map((service) => <span>{service}</span>)}
+    </div>
+  </section>
+
+  <section class="video-section">
+    <div class="video-wrapper">
+      <iframe
+        src={`https://www.youtube.com/embed/${showreelId}?rel=0&modestbranding=1`}
+        title="Showreel for Scott Aune Film og Foto"
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      >
+      </iframe>
+    </div>
+
+    <div class="video-copy">
+      <p class="eyebrow dark">Showreel</p>
+      <h2>Se uttrykket før du tar kontakt.</h2>
+      <p>
+        Video handler ikke bare om skarpe opptak. Det handler om tempo, stemning,
+        detaljer, mennesker og en følelse av at prosjektet ditt blir tatt seriøst.
+      </p>
+    </div>
+  </section>
+
+  <section class="section process-section">
+    <div class="section-header light">
+      <p class="eyebrow">Prosessen</p>
+      <h2>Ryddig fra første melding til ferdig levering.</h2>
+    </div>
+
+    <div class="process-grid">
+      {process.map((step) => (
+        <article class="process-card">
+          <span>{step.number}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="gallery-section" aria-label="Bilder fra produksjoner">
+    {gallery.map((image) => (
+      <figure>
+        <img src={image.src} alt={image.alt} loading="lazy" />
+      </figure>
+    ))}
+  </section>
+
+  <section class="section reviews-section">
+    <div class="section-header centered">
+      <p class="eyebrow dark">Google Reviews</p>
+      <h2>Kunder som har brukt Scott Aune Film og Foto.</h2>
+    </div>
+
+    <div class="reviews-grid">
+      {reviews.map((review) => (
+        <article class="review-card">
+          <div class="stars" aria-label="5 av 5 stjerner">★★★★★</div>
+          <p>“{review.text}”</p>
+
+          <footer>
+            <strong>{review.name}</strong>
+            <span>{review.company}</span>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div>
+      <p class="eyebrow">Pris og neste steg</p>
+      <h2>Lurer du på hva videooppdraget ditt kan koste?</h2>
+      <p>
+        Jeg har laget en enkel priskalkulator hvor du kan teste opptakstid,
+        redigering og ulike leveranser før du sender forespørsel.
+      </p>
+    </div>
+
+    <div class="cta-actions">
+      <a class="button primary light-button" href="https://www.scottaunefilmfoto.com/priser">
+        Test priskalkulatoren
+      </a>
+
+      <a class="button secondary light-outline" href="https://www.scottaunefilmfoto.com/contact">
+        Kontakt meg
+      </a>
+    </div>
+  </section>
+
+  <section class="section seo-section">
+    <div class="seo-content">
+      <h2>Erfaren videograf i Trondheim for bedrift og privat</h2>
+
+      <p>
+        Som videograf i Trondheim tilbyr jeg profesjonell videoproduksjon til både
+        bedrifter og privatpersoner. Med bakgrunn fra Den Norske Fotofagskolen og flere års
+        erfaring innen film og foto, leverer jeg kreative og skreddersydde løsninger for alt
+        fra reklamefilm, eventvideoer, musikkvideoer og bedriftsportretter til bryllup og
+        dokumentasjon.
+      </p>
+
+      <p>
+        Jeg har et øye for detaljer og kombinerer visuell historiefortelling med teknisk
+        presisjon — enten det er på location i Trøndelag eller i studio. Moderne utstyr og
+        kunnskap innen digital VFX gjør at resultatet alltid fremstår profesjonelt og
+        engasjerende.
+      </p>
+
+      <p>
+        Enten du ønsker stemningsfulle portretter, droneopptak, produktvideo eller en unik
+        presentasjon av ditt prosjekt, tilpasses produksjonen dine behov. Målet mitt som
+        videograf i Trondheim er å formidle historier som engasjerer og gir varige inntrykk.
+      </p>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="section-header centered">
+      <p class="eyebrow dark">FAQ</p>
+      <h2>Ofte stilte spørsmål.</h2>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <details>
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="final-section">
+    <div>
+      <p class="eyebrow">Klar for å lage noe?</p>
+      <h2>Send en kort melding, så finner vi riktig løsning.</h2>
+
+      <a class="button primary" href="https://www.scottaunefilmfoto.com/contact">
+        Ta kontakt
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .section {
+    padding: var(--section-padding) var(--side-padding);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+    color: var(--cream);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .eyebrow.dark {
+    color: var(--blue);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.85rem 1.35rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button.primary {
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--white);
+    font-weight: 800;
+  }
+
+  .button.secondary {
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    font-weight: 400;
+  }
+
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 76px);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: var(--white);
+    background: var(--black);
+  }
+
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.68;
+    filter: saturate(0.92) contrast(1.05);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 72%, rgba(37, 53, 81, 0.82), transparent 34%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.3)),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.78), transparent 48%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(7rem, 12vw, 11rem) var(--side-padding) clamp(2rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .hero-content {
+    max-width: 900px;
+  }
+
+  .hero-lead {
+    max-width: 720px;
+    margin-top: 1.4rem;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: clamp(1.06rem, 2vw, 1.35rem);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .hero-proof {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .hero-proof span {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .hero-proof strong {
+    display: block;
+    margin: 0.25rem 0;
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  .hero-proof p {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.95rem;
+  }
+
+  .logo-section {
+    padding: 1.45rem 0;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .logo-section > p {
+    margin-bottom: 1rem;
+    padding: 0 var(--side-padding);
+    text-align: center;
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .logo-marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+
+  .logo-track {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    width: max-content;
+    animation: scrollLogos 38s linear infinite;
+  }
+
+  .logo-track img {
+    max-width: 130px;
+    max-height: 48px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+  }
+
+  .logo-track span {
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  @keyframes scrollLogos {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .split-grid {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .text-stack {
+    display: grid;
+    gap: 1.2rem;
+    color: rgba(0, 0, 0, 0.7);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+  }
+
+  .inline-link {
+    width: fit-content;
+    margin-top: 0.3rem;
+    color: var(--blue);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .services-section {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .section-header {
+    max-width: var(--page-width);
+    margin: 0 auto 3rem;
+  }
+
+  .section-header.centered {
+    max-width: 850px;
+    text-align: center;
+  }
+
+  .section-header.centered .eyebrow {
+    justify-content: center;
+  }
+
+  .section-header.light p:not(.eyebrow),
+  .section-header.centered.light p:not(.eyebrow) {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .service-pills {
+    max-width: 930px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .service-pills span {
+    padding: 0.8rem 1.1rem;
+    border-radius: 999px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .video-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding: var(--section-padding) var(--side-padding);
+    background: var(--cream);
+  }
+
+  .video-wrapper {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--black);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+  }
+
+  .video-copy {
+    max-width: 470px;
+  }
+
+  .video-copy p:not(.eyebrow) {
+    margin-top: 1.1rem;
+    color: rgba(0, 0, 0, 0.68);
+  }
+
+  .process-section {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .process-grid {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .process-card {
+    min-height: 260px;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .process-card span {
+    display: block;
+    margin-bottom: 2.3rem;
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-weight: 800;
+  }
+
+  .process-card p {
+    margin-top: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+  }
+
+  .gallery-section {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr 0.85fr 1.15fr;
+    gap: 0.6rem;
+    padding: 0.6rem;
+    background: var(--black);
+  }
+
+  .gallery-section figure {
+    min-height: 430px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--dark);
+  }
+
+  .gallery-section img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-section figure:hover img {
+    transform: scale(1.04);
+  }
+
+  .reviews-section {
+    background: var(--white);
+  }
+
+  .reviews-grid {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .review-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--cream);
+  }
+
+  .stars {
+    margin-bottom: 1rem;
+    color: var(--blue);
+    letter-spacing: 0.08em;
+  }
+
+  .review-card p {
+    color: rgba(0, 0, 0, 0.74);
+  }
+
+  .review-card footer {
+    margin-top: 1.4rem;
+  }
+
+  .review-card strong,
+  .review-card span {
+    display: block;
+  }
+
+  .review-card span {
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 0.92rem;
+  }
+
+  .cta-section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(3.6rem, 7vw, 6rem) var(--side-padding);
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .cta-section > div:first-child {
+    max-width: 820px;
+  }
+
+  .cta-section p:not(.eyebrow) {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.9rem;
+  }
+
+  .light-button {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+
+  .light-outline {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+
+  .seo-section {
+    background: var(--white);
+  }
+
+  .seo-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .seo-content p {
+    margin-top: 1.2rem;
+    color: rgba(0, 0, 0, 0.68);
+  }
+
+  .faq-section {
+    background: var(--cream);
+  }
+
+  .faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  details {
+    padding: 1.25rem 1.35rem;
+    background: var(--white);
+    border-radius: var(--radius-md);
+  }
+
+  summary {
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  details p {
+    margin-top: 0.9rem;
+    color: rgba(0, 0, 0, 0.68);
+  }
+
+  .final-section {
+    display: grid;
+    place-items: center;
+    min-height: 520px;
+    padding: var(--section-padding) var(--side-padding);
+    text-align: center;
+    color: var(--white);
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.76)),
+      url("https://images.squarespace-cdn.com/content/v1/69910e5eac085301594dc04c/8e3b814d-317a-4fe1-a944-0fd68f9f9d2c/SAFF_Bak_Scenen_011_Ingrid_V%C3%A5rvik_6x4.jpg?format=2500w")
+        center / cover;
+  }
+
+  .final-section div {
+    max-width: 880px;
+  }
+
+  .final-section .button {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 1100px) {
+    .process-grid,
+    .reviews-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-section {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 850px) {
+    .hero {
+      min-height: 760px;
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      align-items: end;
+    }
+
+    .hero-proof {
+      max-width: 310px;
+    }
+
+    .split-grid,
+    .video-section,
+    .cta-section {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-actions {
+      justify-content: flex-start;
+    }
+
+    .process-grid,
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-section {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-section figure {
+      min-height: 340px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-actions,
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .button {
+      width: 100%;
+    }
+
+    .hero-proof {
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-track {
+      animation: none;
+    }
+  }
+</style>
